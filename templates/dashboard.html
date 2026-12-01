@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | BloodConnect{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="dashboard-hero generic-dashboard-hero">
+        <div>
+            <p class="eyebrow">BLOODCONNECT</p>
+            <h1>Welcome, {{ user.full_name }}</h1>
+            <p class="dashboard-hero-copy">Your account is set up as a {{ user.role }}.</p>
+        </div>
+        {% if user.role == "admin" %}
+        <a class="button" href="/admin">Open admin panel</a>
+        {% elif user.role == "donor" %}
+        <a class="button" href="/donor/dashboard">Open donor dashboard</a>
+        {% elif user.role == "recipient" %}
+        <a class="button" href="/recipient/dashboard">Open recipient dashboard</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

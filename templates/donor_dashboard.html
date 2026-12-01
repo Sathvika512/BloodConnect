@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Donor dashboard | BloodConnect{% endblock %}
+
+{% block content %}
+<section class="donor-dashboard-shell">
+    <aside class="donor-sidebar">
+        <a class="donor-sidebar-brand" href="/">BloodConnect</a>
+        <p class="donor-sidebar-label">DONOR PANEL</p>
+        <nav class="donor-sidebar-nav" aria-label="Donor navigation">
+            <a class="is-current" href="/donor/dashboard"><span>▦</span>Dashboard</a>
+            <a href="#open-requests"><span>♥</span>Open requests</a>
+            <a href="/donor/profile"><span>◎</span>My profile</a>
+            <a href="/donor/profile/edit"><span>✎</span>Edit profile</a>
+        </nav>
+        <div class="donor-sidebar-message">
+            <span aria-hidden="true">✚</span>
+            <strong>Donate blood.<br>Save lives.</strong>
+        </div>
+    </aside>
+
+    <div class="donor-dashboard-main">
+        <div class="donor-dashboard-titlebar">
+            <div>
+                <p class="eyebrow">DONOR PORTAL</p>
+                <h1>Welcome, {{ user.full_name }}</h1>
+                <p class="muted">Manage your donor profile and review requests from recipients.</p>
+            </div>
+            <a class="button" href="/donor/profile/edit">Edit profile</a>
+        </div>
+
+        <div class="donor-summary-grid">
+            <article class="donor-summary-card">
+                <span class="donor-summary-icon">✚</span>
+                <div><p>Blood group</p><strong>{{ profile.blood_group }}</strong></div>
+            </article>
+            <article class="donor-summary-card">
+                <span class="donor-summary-icon">⌖</span>
+                <div><p>Location</p><strong>{{ profile.locality }}, {{ profile.city }}</strong></div>
+            </article>
+            <article class="donor-summary-card">
+                <span class="donor-summary-icon">●</span>
+                <div>
+                    <p>Availability</p>
+                    <strong class="donor-summary-status {{ 'is-available' if profile.is_available else 'is-unavailable' }}">{{ "Available" if profile.is_available else "Unavailable" }}</strong>
+                </div>
+            </article>
+            <article class="donor-summary-card">
+                <span class="donor-summary-icon">✓</span>
+                <div>
+                    <p>Verification</p>
+                    <strong class="donor-summary-status {{ 'is-verified' if profile.is_verified else 'is-pending' }}">{{ "Verified" if profile.is_verified else "Pending review" }}</strong>
+                </div>
+            </article>
+        </div>
+
+        <section class="donor-requests-panel" id="open-requests">
+            <div class="donor-panel-heading">
+                <div>
+                    <p class="eyebrow">RECIPIENT NEEDS</p>
+                    <h2>Open blood requests</h2>
+                    <p class="muted">Review requests and respond if you are able to help.</p>
+                </div>
+                <span class="donor-request-count">{{ requests|length }} open</span>
+            </div>
+
+            {% if requests %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Request</th>
+                            <th>Blood group</th>
+                            <th>Units</th>
+                            <th>Hospital / location</th>
+                            <th>Required date</th>
+                            <th>Respond</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in requests %}
+                        <tr>
+                            <td>REQ-{{ item.id }}</td>
+                            <td><span class="donor-blood-badge">{{ item.blood_group }}</span></td>
+                            <td>{{ item.units_required }}</td>
+                            <td>{{ item.hospital_name }} — {{ item.location }}</td>
+                            <td>{{ item.required_date }}</td>
+                            <td>
+                                {% if profile.is_verified %}
+                                <form method="post" action="/requests/{{ item.id }}/respond">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <button type="submit" name="response_status" value="Accepted">Accept</button>
+                                    <button class="donor-decline-button" type="submit" name="response_status" value="Declined">Decline</button>
+                                </form>
+                                {% else %}
+                                <span class="muted">Verification required</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="donor-empty-state">
+                <span class="donor-empty-icon">♥</span>
+                <h3>No open requests right now</h3>
+                <p>Recipient requests will appear here when they are submitted.</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</section>
+{% endblock %}

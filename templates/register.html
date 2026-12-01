@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Register | BloodConnect{% endblock %}
+
+{% block content %}
+<h1>Register as a {{ role }}</h1>
+
+{% if error %}
+<p>{{ error }}</p>
+{% endif %}
+
+<form method="post" action="/register/{{ role }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label>Full name <input name="full_name" required value="{{ full_name or '' }}"></label>
+    <label>Email <input name="email" type="email" required value="{{ email or '' }}"></label>
+    <label>Password <input name="password" type="password" minlength="8" required></label>
+    <label>Phone <input name="phone" required></label>
+
+    {% if role == "donor" %}
+    <label>Blood group
+        <select name="blood_group" required>
+            <option value="">Choose one</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+        </select>
+    </label>
+    <label>Age <input name="age" type="number" min="1" required></label>
+    <label>Last donation date <input name="last_donation_date" type="date"></label>
+    {% endif %}
+
+    <label>City <input name="city" required></label>
+    <label>Locality <input name="locality" required></label>
+    <label>PIN code <input name="pin_code" required></label>
+
+    <button type="submit">Create account</button>
+</form>
+{% endblock %}

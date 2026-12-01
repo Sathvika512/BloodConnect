@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Find donors | BloodConnect{% endblock %}
+
+{% block content %}
+<section class="dashboard-heading">
+    <div>
+        <p class="eyebrow">RECIPIENT PORTAL</p>
+        <h1>Find blood donors</h1>
+        <p class="muted">Search by blood group and location.</p>
+    </div>
+</section>
+
+<div class="search-layout">
+    <form class="search-filters" method="get" action="/donors/search">
+        <h2>Filter donors</h2>
+
+        <label>Blood group
+            <select name="blood_group">
+                <option value="">Any</option>
+                {% for group in ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] %}
+                <option value="{{ group }}" {% if filters.blood_group == group %}selected{% endif %}>
+                    {{ group }}
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>City
+            <input name="city" value="{{ filters.city }}">
+        </label>
+
+        <label>Locality
+            <input name="locality" value="{{ filters.locality }}">
+        </label>
+
+        <label>PIN code
+            <input name="pin_code" value="{{ filters.pin_code }}">
+        </label>
+
+        <button type="submit">Search donors</button>
+    </form>
+
+    <section class="donor-results">
+        <h2>Matching donors</h2>
+
+        {% if policy_message %}
+        <p class="notice">{{ policy_message }}</p>
+        {% elif donors %}
+            {% for donor in donors %}
+            <article class="donor-card">
+                <h3>{{ donor.user.full_name }}</h3>
+                <p><strong>{{ donor.blood_group }}</strong> · Age {{ donor.age }}</p>
+                <p>{{ donor.locality }}, {{ donor.city }} · PIN {{ donor.pin_code }}</p>
+                <p>Availability: {{ "Available" if donor.is_available else "Unavailable" }}</p>
+                <p>Verified donor</p>
+            </article>
+            {% endfor %}
+        {% else %}
+        <p>No eligible donors match these filters.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

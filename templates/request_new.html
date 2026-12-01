@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Create blood request | BloodConnect{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">RECIPIENT PORTAL</p>
+    <h1>Create a blood request</h1>
+    <p class="muted">Enter the blood group and hospital details for your request.</p>
+
+    {% if error %}
+    <p class="notice">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="/requests/new">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <label>Blood group
+            <select name="blood_group" required>
+                <option value="">Choose one</option>
+                {% for group in ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] %}
+                <option value="{{ group }}">{{ group }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Units required
+            <input name="units_required" type="number" min="1" required>
+        </label>
+
+        <label>Hospital name
+            <input name="hospital_name" required>
+        </label>
+
+        <label>Hospital location
+            <input name="location" required>
+        </label>
+
+        <label>Required date
+            <input name="required_date" type="date" required>
+        </label>
+
+        <label>Description
+            <textarea name="description" rows="4"></textarea>
+        </label>
+
+        <button type="submit">Create request</button>
+    </form>
+</section>
+{% endblock %}

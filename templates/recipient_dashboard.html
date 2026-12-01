@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Recipient dashboard | BloodConnect{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="dashboard-hero recipient-dashboard-hero">
+        <div>
+            <p class="eyebrow">RECIPIENT PORTAL</p>
+            <h1>Welcome, {{ user.full_name }}</h1>
+            <p class="dashboard-hero-copy">Create a request, find verified donors, and follow responses from one place.</p>
+        </div>
+        {% if profile %}
+        <div class="dashboard-location-card">
+            <span class="dashboard-location-mark" aria-hidden="true">⌖</span>
+            <div>
+                <span>Your location</span>
+                <strong>{{ profile.city }}, {{ profile.locality }}</strong>
+                <small>PIN code: {{ profile.pin_code }}</small>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="dashboard-section-heading">
+        <div>
+            <p class="eyebrow">QUICK ACTIONS</p>
+            <h2>What would you like to do?</h2>
+        </div>
+    </div>
+    <div class="dashboard-actions-grid recipient-actions-grid">
+        <article class="dashboard-action-card action-card-featured">
+            <span class="dashboard-action-icon" aria-hidden="true">+</span>
+            <h3>Create a blood request</h3>
+            <p>Share the blood group, units, hospital, location, and required date.</p>
+            <a class="button" href="/requests/new">Create request</a>
+        </article>
+        <article class="dashboard-action-card">
+            <span class="dashboard-action-icon" aria-hidden="true">▤</span>
+            <h3>My blood requests</h3>
+            <p>Review request statuses and see donor responses and contact details.</p>
+            <a class="button button-outline" href="/requests">View my requests</a>
+        </article>
+        <article class="dashboard-action-card">
+            <span class="dashboard-action-icon" aria-hidden="true">⌕</span>
+            <h3>Find donors</h3>
+            <p>Search for verified and eligible donors by blood group and location.</p>
+            <a class="button button-outline" href="/donors/search">Search donors</a>
+        </article>
+    </div>
+
+    <section class="dashboard-note">
+        <span class="dashboard-note-mark" aria-hidden="true">i</span>
+        <p>Donor responses show a donor’s interest in helping. Contact the donor to coordinate; a response does not by itself confirm a completed donation.</p>
+    </section>
+</section>
+{% endblock %}

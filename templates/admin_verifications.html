@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Donor verification | BloodConnect{% endblock %}
+
+{% block content %}
+<section>
+    <p class="eyebrow">ADMINISTRATION</p>
+    <h1>Donor verification requests</h1>
+
+    {% if donors %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Blood group</th>
+                    <th>Age</th>
+                    <th>Location</th>
+                    <th>Decision</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donor in donors %}
+                <tr>
+                    <td>{{ donor.user.full_name }}</td>
+                    <td>{{ donor.user.email }}</td>
+                    <td>{{ donor.blood_group }}</td>
+                    <td>{{ donor.age }}</td>
+                    <td>{{ donor.locality }}, {{ donor.city }}</td>
+                    <td>
+                        <form method="post"
+                              action="/admin/donors/{{ donor.id }}/verification">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button type="submit" name="decision" value="Verified">
+                                Verify
+                            </button>
+                            <button type="submit" name="decision" value="Rejected">
+                                Reject
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>There are no donor profiles waiting for verification.</p>
+    {% endif %}
+</section>
+{% endblock %}

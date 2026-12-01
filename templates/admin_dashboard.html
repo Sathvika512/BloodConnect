@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Admin dashboard | BloodConnect{% endblock %}
+
+{% block content %}
+<section class="admin-dashboard-shell">
+    <aside class="admin-sidebar">
+        <a class="admin-sidebar-brand" href="/">BloodConnect</a>
+        <p class="admin-sidebar-label">ADMIN PANEL</p>
+        <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+            <a class="is-current" href="/admin"><span>▦</span>Dashboard</a>
+            <a href="#verification-queue"><span>✓</span>Verify donors</a>
+            <a href="#recent-requests"><span>▤</span>Blood requests</a>
+            <a href="#summary"><span>♙</span>Users</a>
+        </nav>
+        <div class="admin-sidebar-message">
+            <span aria-hidden="true">✚</span>
+            <strong>BloodConnect<br>Administration</strong>
+        </div>
+    </aside>
+
+    <div class="admin-dashboard-main">
+        <div class="admin-dashboard-titlebar">
+            <div>
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>Admin Dashboard</h1>
+                <p class="muted">Review donor profiles and monitor blood requests.</p>
+            </div>
+            <span class="admin-role-badge">Administrator</span>
+        </div>
+
+        <div class="admin-metric-grid" id="summary">
+            <article class="admin-metric-card">
+                <span class="admin-metric-icon users-icon">♙</span>
+                <div><p>Total users</p><strong>{{ total_users }}</strong></div>
+            </article>
+            <article class="admin-metric-card">
+                <span class="admin-metric-icon verified-icon">✓</span>
+                <div><p>Verified donors</p><strong>{{ verified_donors }}</strong></div>
+            </article>
+            <article class="admin-metric-card">
+                <span class="admin-metric-icon requests-icon">♥</span>
+                <div><p>Active requests</p><strong>{{ active_requests }}</strong></div>
+            </article>
+        </div>
+
+        <div class="admin-data-grid">
+            <section class="admin-data-card" id="verification-queue">
+                <div class="admin-card-heading">
+                    <div><h2>Donor verification queue</h2><p>Review new donor profiles.</p></div>
+                    <span class="admin-count-badge">{{ pending_donors|length }} pending</span>
+                </div>
+                {% if pending_donors %}
+                <div class="table-wrap admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Name</th><th>Blood group</th><th>Location</th><th>Action</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for donor in pending_donors %}
+                            <tr>
+                                <td>{{ donor.user.full_name }}</td>
+                                <td><span class="admin-blood-badge">{{ donor.blood_group }}</span></td>
+                                <td>{{ donor.locality }}, {{ donor.city }}</td>
+                                <td>
+                                    <form method="post" action="/admin/donors/{{ donor.id }}/verification">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                        <button class="admin-verify-button" type="submit" name="decision" value="Verified">Verify</button>
+                                        <button class="admin-reject-button" type="submit" name="decision" value="Rejected">Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="admin-empty-state">No donors are waiting for verification.</div>
+                {% endif %}
+            </section>
+
+            <section class="admin-data-card" id="recent-requests">
+                <div class="admin-card-heading">
+                    <div><h2>Recent blood requests</h2><p>Latest requests from recipients.</p></div>
+                    <span class="admin-count-badge">{{ recent_requests|length }} recent</span>
+                </div>
+                {% if recent_requests %}
+                <div class="table-wrap admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Request</th><th>Requested by</th><th>Blood group</th><th>Units</th><th>Location</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for item in recent_requests %}
+                            <tr>
+                                <td>REQ-{{ item.id }}</td>
+                                <td>{{ item.recipient.full_name }}</td>
+                                <td><span class="admin-blood-badge">{{ item.blood_group }}</span></td>
+                                <td>{{ item.units_required }}</td>
+                                <td>{{ item.hospital_name }}, {{ item.location }}</td>
+                                <td><span class="admin-status-badge status-{{ item.status|lower }}">{{ item.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="admin-empty-state">No blood requests have been submitted yet.</div>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

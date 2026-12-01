@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Blood requests | BloodConnect{% endblock %}
+
+{% block content %}
+<section>
+    <div class="dashboard-heading">
+        <div>
+            <p class="eyebrow">BLOODCONNECT</p>
+            <h1>{% if user.role == "recipient" %}My blood requests{% else %}Open blood requests{% endif %}</h1>
+        </div>
+
+        {% if user.role == "recipient" %}
+        <a class="button" href="/requests/new">Create request</a>
+        {% endif %}
+    </div>
+
+    {% if requests %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Blood group</th>
+                    <th>Units</th>
+                    <th>Hospital / location</th>
+                    <th>Required date</th>
+                    <th>Status</th>
+                    {% if user.role == "recipient" %}<th>Donor responses</th>{% endif %}
+                    {% if user.role == "donor" %}<th>Respond</th>{% endif %}
+                    {% if user.role == "recipient" %}<th>Update</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in requests %}
+                <tr>
+                    <td>{{ item.blood_group }}</td>
+                    <td>{{ item.units_required }}</td>
+                    <td>{{ item.hospital_name }} — {{ item.location }}</td>
+                    <td>{{ item.required_date }}</td>
+                    <td>{{ item.status }}</td>
+                    {% if user.role == "recipient" %}
+                    <td>
+                        {% if item.responses %}
+                            {% for response in item.responses %}
+                                {% if response.status == "Accepted" %}
+                                <p><strong>{{ response.donor.full_name }}</strong> accepted your request.</p>
+                                <p>Contact: {{ response.donor.phone }}</p>
+                                {% else %}
+                                <p>Donor response: {{ response.status }}</p>
+                                {% endif %}
+                            {% endfor %}
+                        {% else %}
+                        <p>Waiting for donor responses.</p>
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                    {% if user.role == "donor" %}
+                    <td>
+                        <form method="post" action="/requests/{{ item.id }}/respond">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button type="submit" name="response_status" value="Accepted">Accept</button>
+                            <button type="submit" name="response_status" value="Declined">Decline</button>
+                        </form>
+                    </td>
+                    {% endif %}
+
+                    {% if user.role == "recipient" %}
+                    <td>
+                        <form method="post" action="/requests/{{ item.id }}/status">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <select name="new_status">
+                                <option value="Open" {% if item.status == "Open" %}selected{% endif %}>Open</option>
+                                <option value="Fulfilled" {% if item.status == "Fulfilled" %}selected{% endif %}>Fulfilled</option>
+                                <option value="Closed" {% if item.status == "Closed" %}selected{% endif %}>Closed</option>
+                            </select>
+                            <button type="submit">Save</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No requests to show yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

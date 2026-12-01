@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Recipient profile | BloodConnect{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>{{ user.full_name }}’s profile</h1>
+    <p>Email: {{ user.email }}</p>
+    <p>Phone: {{ user.phone }}</p>
+    <p>Location: {{ profile.city }}, {{ profile.locality }}</p>
+    <p>PIN code: {{ profile.pin_code }}</p>
+    <a class="button" href="/recipient/profile/edit">Edit profile</a>
+</section>
+{% endblock %}

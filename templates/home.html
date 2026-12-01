@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}BloodConnect | Find a donor. Help save a life.{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    <section class="home-hero">
+        <div class="home-copy">
+            <p class="home-badge">Blood donor &amp; recipient network</p>
+            <h1>Find a donor.<br><span>Help save a life.</span></h1>
+            <p class="home-intro">
+                BloodConnect brings recipients and verified donors together.
+                Create a request, find eligible donors, and connect when help is needed.
+            </p>
+            <div class="home-actions" id="register">
+                <a class="button" href="/register/donor">Register as a donor</a>
+                <a class="button button-outline" href="/register/recipient">Register as a recipient</a>
+            </div>
+            <a class="home-login-link" href="/login">Already have an account? Sign in</a>
+        </div>
+
+        <div class="home-art" aria-hidden="true">
+            <div class="home-art-circle home-art-circle-one"></div>
+            <div class="home-art-circle home-art-circle-two"></div>
+            <div class="home-drop">
+                <svg viewBox="0 0 120 150" role="presentation">
+                    <path d="M60 5C49 29 17 65 17 94a43 43 0 0 0 86 0C103 65 71 29 60 5Z" />
+                    <path class="home-drop-highlight" d="M40 83c-5 13-2 27 8 34" />
+                    <path class="home-drop-plus" d="M60 72v35M42.5 89.5h35" />
+                </svg>
+            </div>
+            <div class="home-art-label">
+                <strong>One community.</strong><br>Help when it matters.
+            </div>
+            <span class="home-spark home-spark-one">+</span>
+            <span class="home-spark home-spark-two">♥</span>
+        </div>
+    </section>
+
+    <section class="home-search-promo">
+        <div>
+            <p class="eyebrow">LOOKING FOR A DONOR?</p>
+            <h2>Search for help in your area</h2>
+            <p>Sign in as a recipient to find verified, eligible donors and manage your blood requests.</p>
+        </div>
+        <a class="button" href="/login">Sign in to find donors</a>
+    </section>
+
+
+    <section class="home-about" id="about">
+        <div class="home-about-copy">
+            <p class="eyebrow">ABOUT BLOODCONNECT</p>
+            <h2>A network that helps people connect</h2>
+            <p>BloodConnect is an online network for blood donors and recipients. Recipients can create requests and search for verified, eligible donors. Donors can manage their profiles and availability, then respond to open requests.</p>
+            <p>Administrators review donor profiles and oversee user accounts and blood requests.</p>
+        </div>
+        <div class="home-about-points">
+            <article>
+                <span class="step-number">01</span>
+                <div><strong>For recipients</strong><p>Create requests and track donor responses.</p></div>
+            </article>
+            <article>
+                <span class="step-number">02</span>
+                <div><strong>For donors</strong><p>Share your availability and respond to open requests.</p></div>
+            </article>
+            <article>
+                <span class="step-number">03</span>
+                <div><strong>For administrators</strong><p>Review donor profiles and monitor requests.</p></div>
+            </article>
+        </div>
+    </section>
+    <section class="home-how" id="how-it-works">
+        <div class="home-section-heading">
+            <p class="eyebrow">HOW IT WORKS</p>
+            <h2>A simple path to connection</h2>
+            <p>Each person has a clear role in the donor and recipient network.</p>
+        </div>
+        <div class="home-steps">
+            <article class="home-step">
+                <span class="step-number">01</span>
+                <h3>Join BloodConnect</h3>
+                <p>Register as a donor or recipient and create your profile.</p>
+            </article>
+            <article class="home-step">
+                <span class="step-number">02</span>
+                <h3>Verify donor profiles</h3>
+                <p>An administrator reviews donor profiles before donors respond to requests.</p>
+            </article>
+            <article class="home-step">
+                <span class="step-number">03</span>
+                <h3>Create or find a request</h3>
+                <p>Recipients create blood requests. Donors can review open requests.</p>
+            </article>
+            <article class="home-step">
+                <span class="step-number">04</span>
+                <h3>Respond and connect</h3>
+                <p>Donors respond to requests. Recipients can track responses and request status.</p>
+            </article>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+
+

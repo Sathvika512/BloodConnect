@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Donor profile | BloodConnect{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">DONOR PROFILE</p>
+    <h1>{{ user.full_name }}’s donor profile</h1>
+    <p>Blood group: {{ profile.blood_group }}</p>
+    <p>Age: {{ profile.age }}</p>
+    <p>Location: {{ profile.city }}, {{ profile.locality }} ({{ profile.pin_code }})</p>
+    <p>Verification: {{ "Verified" if profile.is_verified else "Pending review" }}</p>
+
+    <form method="post" action="/donor/availability">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>Availability
+            <select name="availability">
+                <option value="available" {% if profile.is_available %}selected{% endif %}>Available</option>
+                <option value="unavailable" {% if not profile.is_available %}selected{% endif %}>Unavailable</option>
+            </select>
+        </label>
+        <button type="submit">Save availability</button>
+    </form>
+
+    <p><a class="button" href="/donor/dashboard#open-requests">View recipient requests on dashboard</a></p>
+    <p><a href="/donor/profile/edit">Edit profile</a></p>
+</section>
+{% endblock %}

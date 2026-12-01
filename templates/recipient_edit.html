@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Edit recipient profile | BloodConnect{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Edit recipient profile</h1>
+
+    <form method="post" action="/recipient/profile/edit">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <label>Full name
+            <input name="full_name" value="{{ user.full_name }}" required>
+        </label>
+        <label>Phone
+            <input name="phone" value="{{ user.phone }}" required>
+        </label>
+        <label>City
+            <input name="city" value="{{ profile.city }}" required>
+        </label>
+        <label>Locality
+            <input name="locality" value="{{ profile.locality }}" required>
+        </label>
+        <label>PIN code
+            <input name="pin_code" value="{{ profile.pin_code }}" required>
+        </label>
+
+        <button type="submit">Save profile</button>
+    </form>
+</section>
+{% endblock %}

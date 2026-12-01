@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Edit donor profile | BloodConnect{% endblock %}
+
+{% block content %}
+<h1>Edit donor profile</h1>
+
+{% if error %}<p>{{ error }}</p>{% endif %}
+
+<form method="post" action="/donor/profile/edit">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label>Full name
+        <input name="full_name" value="{{ user.full_name }}" required>
+    </label>
+    <label>Phone
+        <input name="phone" value="{{ user.phone }}" required>
+    </label>
+    <label>Blood group
+        <select name="blood_group" required>
+            {% for group in ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] %}
+            <option value="{{ group }}" {% if profile.blood_group == group %}selected{% endif %}>{{ group }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Age <input name="age" type="number" min="1" value="{{ profile.age }}" required></label>
+    <label>City <input name="city" value="{{ profile.city }}" required></label>
+    <label>Locality <input name="locality" value="{{ profile.locality }}" required></label>
+    <label>PIN code <input name="pin_code" value="{{ profile.pin_code }}" required></label>
+    <label>Last donation date
+        <input name="last_donation_date" type="date" value="{{ profile.last_donation_date or '' }}">
+    </label>
+
+    <button type="submit">Save profile</button>
+</form>
+{% endblock %}
